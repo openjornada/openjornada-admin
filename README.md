@@ -11,6 +11,7 @@ Panel de administración web para OpenJornada - Sistema de gestión de registros
   - Crear nuevos trabajadores
   - Editar información de trabajadores
   - Eliminar trabajadores (eliminación lógica)
+- **Quioscos con PIN**: alta y revocación de tablets, códigos de activación y generación de PINs de trabajador
 - **Visualización de registros**: Ver todos los registros de entrada/salida con filtros por fecha
   - Selector de columnas visibles, persistente por usuario admin
   - Columnas de totales por trabajador: diario, semanal (semana ISO) y mensual
@@ -182,6 +183,7 @@ openjornada-admin/
 │   │   │   ├── new/         # Crear trabajador
 │   │   │   └── [id]/edit/   # Editar trabajador
 │   │   ├── time-records/    # Visualización de registros
+│   │   ├── kiosks/          # Gestión de dispositivos quiosco
 │   │   ├── reports/         # Informes y cumplimiento
 │   │   │   ├── page.tsx     # Hub de informes
 │   │   │   ├── workers/     # Informe mensual por trabajador
@@ -228,6 +230,18 @@ El sistema de autenticación funciona de la siguiente manera:
 4. Todas las rutas (excepto /login) están protegidas
 5. El token se incluye automáticamente en todas las peticiones a la API
 6. Si el token expira, se redirige automáticamente a /login
+
+## Quioscos y PIN de trabajador
+
+En **Quioscos** se crea un dispositivo asociado a una sola empresa. El código de activación se
+muestra una única vez y caduca a las 24 horas; si se pierde, se puede regenerar desde la tabla.
+La tablet se activa en la webapp del tenant en `/trabajadores/kiosk`. Revocar un dispositivo
+cierra sus sesiones abiertas.
+
+Desde la ficha del trabajador, un administrador puede generar o regenerar su PIN de 6 dígitos.
+El PIN solo se muestra una vez; también se puede solicitar que la API lo envíe al trabajador por
+email. La API almacena un HMAC, no el PIN en claro. Rotar `PIN_HMAC_SECRET` en el backend
+invalida todos los PIN existentes y obliga a regenerarlos.
 
 ## Internacionalización (i18n)
 
@@ -285,6 +299,11 @@ El diseño utiliza los mismos colores que la landing page de OpenJornada:
 - `PUT /api/workers/{id}/work-center` - Asignar/limpiar el centro del trabajador para una empresa
 - `POST /api/workers/bulk-work-center` - Asignar/limpiar centro para varios trabajadores a la vez
 - `DELETE /api/workers/{id}` - Eliminar trabajador (soft delete)
+- `POST /api/workers/{id}/pin` - Generar o regenerar el PIN de quiosco (respuesta de un solo uso)
+- `GET|POST /api/kiosk-devices` - Listar y crear quioscos
+- `POST /api/kiosk-devices/{id}/activation-code` - Regenerar el código de activación
+- `POST /api/kiosk-devices/{id}/revoke` - Revocar el quiosco y cerrar sus sesiones
+- `DELETE /api/kiosk-devices/{id}` - Eliminar lógicamente un quiosco
 - `GET /api/work-centers/` - Listar centros (filtro opcional `company_id`)
 - `POST /api/work-centers/` - Crear centro
 - `GET /api/work-centers/{id}` - Obtener centro

@@ -93,6 +93,7 @@
     "companies": "Companies",
     "workCenters": "Work Centers",
     "timeRecords": "Time Records",
+    "kiosks": "Kiosks",
     "pauseTypes": "Break Types",
     "incidents": "Incidents",
     "changeRequests": "Change Requests",
@@ -310,7 +311,18 @@
     "bulkAssignConfirm": "Assign",
     "bulkAssigned": "Assigned to {updated} of {total}",
     "bulkSkippedNote": "{skipped} skipped: they don't belong to the center's company",
-    "bulkAssignError": "Error assigning the center"
+    "bulkAssignError": "Error assigning the center",
+    "pinTitle": "Kiosk PIN",
+    "pinConfigured": "This worker has a kiosk PIN configured.",
+    "pinNotConfigured": "This worker does not have a kiosk PIN yet.",
+    "pinUpdatedAt": "Generated: {date}",
+    "pinSendEmail": "Send PIN by email",
+    "pinGenerate": "Generate PIN",
+    "pinRegenerate": "Regenerate PIN",
+    "pinGenerating": "Generating...",
+    "pinGenerateError": "Could not generate the PIN",
+    "pinModalTitle": "Kiosk PIN generated",
+    "pinOneTimeWarning": "This PIN is shown only once. Store it securely."
   },
   "companies": {
     "title": "Companies",
@@ -427,7 +439,42 @@
     "sheetName": "Time Records",
     "fileName": "time_records",
     "columnsButton": "Columns",
-    "columnsModalTitle": "Visible columns"
+    "columnsModalTitle": "Visible columns",
+    "kioskDevice": "Kiosk"
+  },
+  "kiosks": {
+    "title": "Kiosks",
+    "subtitle": "Manage PIN-based time-clock devices",
+    "new": "New kiosk",
+    "loading": "Loading kiosks...",
+    "empty": "No kiosks have been registered.",
+    "loadError": "Could not load kiosks",
+    "createError": "Could not create kiosk",
+    "actionError": "The action could not be completed",
+    "name": "Name",
+    "company": "Company",
+    "status": "Status",
+    "lastActivity": "Last activity",
+    "creator": "Created by",
+    "actions": "Actions",
+    "states": {
+      "pending_activation": "Pending activation",
+      "active": "Active",
+      "revoked": "Revoked"
+    },
+    "createTitle": "Create kiosk",
+    "selectCompany": "Select a company",
+    "regenerateCode": "Regenerate code",
+    "revoke": "Revoke",
+    "confirmRegenerate": "Regenerate the activation code for “{name}”? The device will need to be activated again.",
+    "confirmRevoke": "Revoke “{name}”? Its active sessions will be closed.",
+    "confirmDelete": "Delete “{name}”? The device will be removed from the list.",
+    "revoked": "Kiosk revoked",
+    "deleted": "Kiosk deleted",
+    "activationTitle": "Activation code",
+    "activationWarning": "The code is shown only once. Enter it on the tablet before closing this window.",
+    "activationCode": "Code",
+    "kioskUrl": "Open this address on the tablet"
   },
   "pauseTypes": {
     "title": "Break Types",
@@ -1312,6 +1359,15 @@
       "incomplete_shift": "Each shift needs a type or a start and end time.",
       "invalid_time_range": "The shift time range is not valid.",
       "invalid_break": "The break is not valid."
+    },
+    "kiosk": {
+      "pin_invalid": "The PIN is invalid.",
+      "locked": "This kiosk is temporarily locked. Try again later.",
+      "device_revoked": "This kiosk device has been revoked.",
+      "device_revoked_cannot_regenerate": "The code of a revoked kiosk cannot be regenerated.",
+      "session_expired": "The kiosk session has expired.",
+      "action_not_allowed": "This action is not allowed from a kiosk.",
+      "activation_code_invalid": "The activation code is invalid or has expired."
     }
   }
 }

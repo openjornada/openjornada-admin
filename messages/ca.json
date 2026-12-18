@@ -92,6 +92,7 @@
     "companies": "Empreses",
     "workCenters": "Centres de treball",
     "timeRecords": "Registres de Jornada",
+    "kiosks": "Quioscos",
     "pauseTypes": "Tipus de Pausa",
     "incidents": "Incidències",
     "changeRequests": "Peticions de Canvi",
@@ -310,7 +311,18 @@
     "bulkAssignConfirm": "Assignar",
     "bulkAssigned": "Assignat a {updated} de {total}",
     "bulkSkippedNote": "{skipped} omesos: no pertanyen a l'empresa del centre",
-    "bulkAssignError": "Error en assignar el centre"
+    "bulkAssignError": "Error en assignar el centre",
+    "pinTitle": "PIN de quiosc",
+    "pinConfigured": "Aquest treballador té un PIN de quiosc configurat.",
+    "pinNotConfigured": "Aquest treballador encara no té un PIN de quiosc.",
+    "pinUpdatedAt": "Generat: {date}",
+    "pinSendEmail": "Enviar el PIN per correu electrònic",
+    "pinGenerate": "Generar PIN",
+    "pinRegenerate": "Regenerar PIN",
+    "pinGenerating": "Generant...",
+    "pinGenerateError": "No s'ha pogut generar el PIN",
+    "pinModalTitle": "PIN de quiosc generat",
+    "pinOneTimeWarning": "Aquest PIN només es mostra una vegada. Desa'l en un lloc segur."
   },
   "companies": {
     "title": "Empreses",
@@ -427,7 +439,42 @@
     "sheetName": "Registres de Jornada",
     "fileName": "registres_jornada",
     "columnsButton": "Columnes",
-    "columnsModalTitle": "Columnes visibles"
+    "columnsModalTitle": "Columnes visibles",
+    "kioskDevice": "Quiosc"
+  },
+  "kiosks": {
+    "title": "Quioscos",
+    "subtitle": "Gestiona els dispositius de registre amb PIN",
+    "new": "Nou quiosc",
+    "loading": "Carregant quioscos...",
+    "empty": "No hi ha quioscos registrats.",
+    "loadError": "No s'han pogut carregar els quioscos",
+    "createError": "No s'ha pogut crear el quiosc",
+    "actionError": "No s'ha pogut completar l'acció",
+    "name": "Nom",
+    "company": "Empresa",
+    "status": "Estat",
+    "lastActivity": "Darrera activitat",
+    "creator": "Creat per",
+    "actions": "Accions",
+    "states": {
+      "pending_activation": "Pendent d'activació",
+      "active": "Actiu",
+      "revoked": "Revocat"
+    },
+    "createTitle": "Crear quiosc",
+    "selectCompany": "Selecciona una empresa",
+    "regenerateCode": "Regenerar codi",
+    "revoke": "Revocar",
+    "confirmRegenerate": "Vols regenerar el codi d'activació de «{name}»? Caldrà tornar a activar el dispositiu.",
+    "confirmRevoke": "Vols revocar «{name}»? Es tancaran les sessions actives.",
+    "confirmDelete": "Vols eliminar «{name}»? El dispositiu es traurà de la llista.",
+    "revoked": "Quiosc revocat",
+    "deleted": "Quiosc eliminat",
+    "activationTitle": "Codi d'activació",
+    "activationWarning": "El codi només es mostra una vegada. Introdueix-lo a la tauleta abans de tancar aquesta finestra.",
+    "activationCode": "Codi",
+    "kioskUrl": "Obre aquesta adreça a la tauleta"
   },
   "pauseTypes": {
     "title": "Tipus de Pausa",
@@ -1312,6 +1359,15 @@
       "incomplete_shift": "Cada torn necessita un tipus o una hora d'inici i de fi.",
       "invalid_time_range": "L'horari del torn no és vàlid.",
       "invalid_break": "El descans no és vàlid."
+    },
+    "kiosk": {
+      "pin_invalid": "El PIN no és vàlid.",
+      "locked": "Aquest quiosc està bloquejat temporalment. Torna-ho a provar més tard.",
+      "device_revoked": "Aquest dispositiu de quiosc ha estat revocat.",
+      "device_revoked_cannot_regenerate": "No es pot regenerar el codi d'un quiosc revocat.",
+      "session_expired": "La sessió del quiosc ha caducat.",
+      "action_not_allowed": "Aquesta acció no està permesa des del quiosc.",
+      "activation_code_invalid": "El codi d'activació no és vàlid o ha caducat."
     }
   }
 }

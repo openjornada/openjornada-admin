@@ -144,6 +144,20 @@ export default function Sidebar() {
 
             <li>
               <Link
+                href="/kiosks"
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+                  isActive("/kiosks")
+                    ? "bg-accent text-accent-foreground font-medium"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent"
+                }`}
+              >
+                <AiOutlineClockCircle className="text-xl" />
+                <span>{t("kiosks")}</span>
+              </Link>
+            </li>
+
+            <li>
+              <Link
                 href="/pause-types"
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                   isActive("/pause-types")

@@ -34,6 +34,7 @@ interface FichajeCreatedPayload {
   daily_total_minutes?: number; // totales del trabajador; ausentes en frames antiguos
   weekly_total_minutes?: number; // totales del trabajador; ausentes en frames antiguos
   monthly_total_minutes?: number; // totales del trabajador; ausentes en frames antiguos
+  kiosk_device_name?: string | null;
 }
 
 export default function TimeRecordsPage() {
@@ -242,6 +243,7 @@ export default function TimeRecordsPage() {
       daily_total_minutes: payload.daily_total_minutes,
       weekly_total_minutes: payload.weekly_total_minutes,
       monthly_total_minutes: payload.monthly_total_minutes,
+      kiosk_device_name: payload.kiosk_device_name,
     };
 
     setRecords((prev) =>
