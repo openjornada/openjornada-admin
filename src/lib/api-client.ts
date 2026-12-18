@@ -90,6 +90,34 @@ interface Worker {
   work_center_assignments: Record<string, string>; // company_id -> work_center_id
   work_center_names: Record<string, string>; // company_id -> center name
   sms_config?: { sms_enabled: boolean };
+  has_pin?: boolean;
+  pin_updated_at?: string | null;
+}
+
+interface KioskDevice {
+  id: string;
+  name: string;
+  company_id: string;
+  company_name?: string;
+  status: "pending_activation" | "active" | "revoked";
+  created_by: string;
+  created_at: string;
+  activated_at?: string | null;
+  revoked_at?: string | null;
+  last_seen_at?: string | null;
+}
+
+interface KioskDeviceCreate {
+  name: string;
+  company_id: string;
+}
+
+interface KioskDeviceCreated extends KioskDevice {
+  activation_code: string;
+}
+
+interface WorkerPinResponse {
+  pin: string;
 }
 
 // SMS types
@@ -197,6 +225,8 @@ interface TimeRecord {
   weekly_total_minutes?: number;
   /** Per-worker worked minutes for the calendar month; absent when unavailable. */
   monthly_total_minutes?: number;
+  kiosk_device_id?: string | null;
+  kiosk_device_name?: string | null;
 }
 
 interface Company {
@@ -915,8 +945,8 @@ class ApiClient {
     return response.data;
   }
 
-  async getWorker(id: string) {
-    const response = await this.client.get(`/api/workers/${id}`);
+  async getWorker(id: string): Promise<Worker> {
+    const response = await this.client.get<Worker>(`/api/workers/${id}`);
     return response.data;
   }
 
@@ -934,6 +964,13 @@ class ApiClient {
     await this.client.delete(`/api/workers/${id}`);
   }
 
+  async generateWorkerPin(id: string, sendEmail: boolean): Promise<WorkerPinResponse> {
+    const response = await this.client.post<WorkerPinResponse>(`/api/workers/${id}/pin`, {
+      send_email: sendEmail,
+    });
+    return response.data;
+  }
+
   async bulkImportWorkers(payload: WorkerBulkImportRequest): Promise<WorkerBulkImportResponse> {
     const response = await this.client.post<WorkerBulkImportResponse>("/api/workers/bulk-import", payload);
     return response.data;
@@ -948,6 +985,32 @@ class ApiClient {
   async getWorkerTimeRecords(workerId: string, params?: { start_date?: string; end_date?: string }): Promise<TimeRecord[]> {
     const response = await this.client.get(`/api/time-records/worker/${workerId}`, { params });
     return response.data;
+  }
+
+  // Kiosk device endpoints
+  async getKioskDevices(): Promise<KioskDevice[]> {
+    const response = await this.client.get<KioskDevice[]>("/api/kiosk-devices");
+    return response.data;
+  }
+
+  async createKioskDevice(data: KioskDeviceCreate): Promise<KioskDeviceCreated> {
+    const response = await this.client.post<KioskDeviceCreated>("/api/kiosk-devices", data);
+    return response.data;
+  }
+
+  async regenerateKioskActivationCode(id: string): Promise<{ activation_code: string }> {
+    const response = await this.client.post<{ activation_code: string }>(
+      `/api/kiosk-devices/${id}/activation-code`
+    );
+    return response.data;
+  }
+
+  async revokeKioskDevice(id: string): Promise<void> {
+    await this.client.post(`/api/kiosk-devices/${id}/revoke`);
+  }
+
+  async deleteKioskDevice(id: string): Promise<void> {
+    await this.client.delete(`/api/kiosk-devices/${id}`);
   }
 
   // Incidents endpoints
@@ -1450,6 +1513,10 @@ export type {
   CreateWorkerData,
   UpdateWorkerData,
   Worker,
+  KioskDevice,
+  KioskDeviceCreate,
+  KioskDeviceCreated,
+  WorkerPinResponse,
   WorkerImportRow,
   WorkerBulkImportRequest,
   WorkerImportRowResult,
