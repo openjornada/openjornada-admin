@@ -27,6 +27,12 @@ describe("translateErrorCode", () => {
     // All three catalogs currently have every code; unknown codes return undefined.
     expect(translateErrorCode("does.not_exist")).toBeUndefined();
   });
+
+  it("translates kiosk error codes in every supported locale", () => {
+    expect(translateErrorCode("kiosk.pin_invalid", "es")).toBe("El PIN no es válido.");
+    expect(translateErrorCode("kiosk.pin_invalid", "en")).toBe("The PIN is invalid.");
+    expect(translateErrorCode("kiosk.pin_invalid", "ca")).toBe("El PIN no és vàlid.");
+  });
 });
 
 describe("getApiErrorMessage", () => {

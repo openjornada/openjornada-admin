@@ -16,18 +16,19 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
+  const { basePath } = appConfig;
   return {
     title: t("title", { appName: appConfig.appName }),
     description: t("description", { appName: appConfig.appName }),
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/favicon.svg", type: "image/svg+xml" },
-        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+        { url: `${basePath}/favicon.ico`, sizes: "any" },
+        { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
+        { url: `${basePath}/favicon-96x96.png`, sizes: "96x96", type: "image/png" },
       ],
-      apple: "/apple-touch-icon.png",
+      apple: `${basePath}/apple-touch-icon.png`,
     },
-    manifest: "/site.webmanifest",
+    manifest: `${basePath}/site.webmanifest`,
   };
 }
 

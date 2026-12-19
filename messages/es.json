@@ -93,6 +93,7 @@
     "companies": "Empresas",
     "workCenters": "Centros de trabajo",
     "timeRecords": "Registros de Jornada",
+    "kiosks": "Quioscos",
     "pauseTypes": "Tipos de Pausa",
     "incidents": "Incidencias",
     "changeRequests": "Peticiones de Cambio",
@@ -310,7 +311,18 @@
     "bulkAssignConfirm": "Asignar",
     "bulkAssigned": "Asignado a {updated} de {total}",
     "bulkSkippedNote": "{skipped} omitidos: no pertenecen a la empresa del centro",
-    "bulkAssignError": "Error al asignar el centro"
+    "bulkAssignError": "Error al asignar el centro",
+    "pinTitle": "PIN de quiosco",
+    "pinConfigured": "El trabajador tiene un PIN de quiosco configurado.",
+    "pinNotConfigured": "El trabajador todavía no tiene un PIN de quiosco.",
+    "pinUpdatedAt": "Generado: {date}",
+    "pinSendEmail": "Enviar PIN por email",
+    "pinGenerate": "Generar PIN",
+    "pinRegenerate": "Regenerar PIN",
+    "pinGenerating": "Generando...",
+    "pinGenerateError": "Error al generar el PIN",
+    "pinModalTitle": "PIN de quiosco generado",
+    "pinOneTimeWarning": "Este PIN solo se muestra ahora. Guárdalo de forma segura."
   },
   "companies": {
     "title": "Empresas",
@@ -427,7 +439,42 @@
     "sheetName": "Registros de Jornada",
     "fileName": "registros_jornada",
     "columnsButton": "Columnas",
-    "columnsModalTitle": "Columnas visibles"
+    "columnsModalTitle": "Columnas visibles",
+    "kioskDevice": "Quiosco"
+  },
+  "kiosks": {
+    "title": "Quioscos",
+    "subtitle": "Gestiona los dispositivos de fichaje por PIN",
+    "new": "Nuevo quiosco",
+    "loading": "Cargando quioscos...",
+    "empty": "No hay quioscos registrados.",
+    "loadError": "Error al cargar los quioscos",
+    "createError": "Error al crear el quiosco",
+    "actionError": "No se pudo completar la acción",
+    "name": "Nombre",
+    "company": "Empresa",
+    "status": "Estado",
+    "lastActivity": "Última actividad",
+    "creator": "Creado por",
+    "actions": "Acciones",
+    "states": {
+      "pending_activation": "Pendiente de activación",
+      "active": "Activo",
+      "revoked": "Revocado"
+    },
+    "createTitle": "Crear quiosco",
+    "selectCompany": "Selecciona una empresa",
+    "regenerateCode": "Regenerar código",
+    "revoke": "Revocar",
+    "confirmRegenerate": "¿Regenerar el código de activación de «{name}»? El dispositivo tendrá que activarse de nuevo.",
+    "confirmRevoke": "¿Revocar «{name}»? Se cerrarán sus sesiones activas.",
+    "confirmDelete": "¿Eliminar «{name}»? El dispositivo se eliminará de la lista.",
+    "revoked": "Quiosco revocado",
+    "deleted": "Quiosco eliminado",
+    "activationTitle": "Código de activación",
+    "activationWarning": "El código solo se muestra una vez. Compártelo con la tablet antes de cerrar esta ventana.",
+    "activationCode": "Código",
+    "kioskUrl": "Abre esta dirección en la tablet"
   },
   "pauseTypes": {
     "title": "Tipos de Pausa",
@@ -1312,6 +1359,15 @@
       "incomplete_shift": "Cada turno necesita un tipo o una hora de inicio y de fin.",
       "invalid_time_range": "El horario del turno no es válido.",
       "invalid_break": "El descanso no es válido."
+    },
+    "kiosk": {
+      "pin_invalid": "El PIN no es válido.",
+      "locked": "Este quiosco está bloqueado temporalmente. Inténtalo más tarde.",
+      "device_revoked": "Este dispositivo quiosco ha sido revocado.",
+      "device_revoked_cannot_regenerate": "No se puede regenerar el código de un quiosco revocado.",
+      "session_expired": "La sesión del quiosco ha caducado.",
+      "action_not_allowed": "Esta acción no está permitida desde el quiosco.",
+      "activation_code_invalid": "El código de activación no es válido o ha caducado."
     }
   }
 }

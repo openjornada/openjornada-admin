@@ -11,6 +11,7 @@ Web administration panel for OpenJornada - A work time tracking and management s
   - Create new workers
   - Edit worker information
   - Delete workers (soft delete)
+- **PIN kiosks**: Register and revoke tablets, manage activation codes, and generate worker PINs
 - **Time record viewing**: View all clock-in/clock-out records with date filters
   - Visible-column selector, persisted per admin user
   - Per-worker total columns: daily, weekly (ISO week) and monthly
@@ -182,6 +183,7 @@ openjornada-admin/
 │   │   │   ├── new/         # Create worker
 │   │   │   └── [id]/edit/   # Edit worker
 │   │   ├── time-records/    # Time record viewing
+│   │   ├── kiosks/          # Kiosk device management
 │   │   ├── reports/         # Reports and compliance
 │   │   │   ├── page.tsx     # Reports hub
 │   │   │   ├── workers/     # Monthly report per worker
@@ -228,6 +230,17 @@ The authentication system works as follows:
 4. All routes (except /login) are protected
 5. The token is automatically included in all API requests
 6. If the token expires, the user is automatically redirected to /login
+
+## Kiosks and worker PINs
+
+Create each kiosk with exactly one company. Its activation code is shown only once and expires
+after 24 hours; if it is lost, regenerate it from the kiosk table. Activate the tablet in the
+tenant web app at `/trabajadores/kiosk`. Revoking a device closes its active sessions.
+
+From a worker's profile, an administrator can generate or regenerate a six-digit PIN. The PIN is
+shown only once and can optionally be emailed to the worker. The API stores an HMAC, never the
+plain PIN. Rotating the backend `PIN_HMAC_SECRET` invalidates every PIN, so they must be
+regenerated.
 
 ## Internationalization (i18n)
 
@@ -285,6 +298,11 @@ The design uses the same colors as the OpenJornada landing page:
 - `PUT /api/workers/{id}/work-center` - Assign/clear the worker's center for a company
 - `POST /api/workers/bulk-work-center` - Assign/clear the center for several workers at once
 - `DELETE /api/workers/{id}` - Delete worker (soft delete)
+- `POST /api/workers/{id}/pin` - Generate or regenerate a kiosk PIN (one-time response)
+- `GET|POST /api/kiosk-devices` - List and create kiosks
+- `POST /api/kiosk-devices/{id}/activation-code` - Regenerate an activation code
+- `POST /api/kiosk-devices/{id}/revoke` - Revoke a kiosk and close its sessions
+- `DELETE /api/kiosk-devices/{id}` - Soft-delete a kiosk
 - `GET /api/work-centers/` - List centers (optional `company_id` filter)
 - `POST /api/work-centers/` - Create center
 - `GET /api/work-centers/{id}` - Get center

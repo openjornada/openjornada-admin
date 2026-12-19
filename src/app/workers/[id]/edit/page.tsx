@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { getApiErrorMessage } from "@/lib/error-messages";
 import { AiOutlineArrowLeft, AiOutlineMessage } from "react-icons/ai";
 import SmsHistoryTable from "@/components/sms/SmsHistoryTable";
+import WorkerKioskPin from "@/components/workers/WorkerKioskPin";
 
 export default function EditWorkerPage() {
   const t = useTranslations("workers");
@@ -23,6 +24,7 @@ export default function EditWorkerPage() {
   const [loadingCompanies, setLoadingCompanies] = useState(true);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
+  const [workerPin, setWorkerPin] = useState<{ has_pin?: boolean; pin_updated_at?: string | null }>({});
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
@@ -72,6 +74,7 @@ export default function EditWorkerPage() {
       });
       setSelectedCompanies(worker.company_ids || []);
       setSmsEnabled(worker.sms_config?.sms_enabled ?? true);
+      setWorkerPin({ has_pin: worker.has_pin, pin_updated_at: worker.pin_updated_at });
     } catch (error) {
       console.error("Error loading worker:", error);
       toast.error(getApiErrorMessage(error, t("loadError")));
@@ -388,6 +391,13 @@ export default function EditWorkerPage() {
             </div>
           </form>
         </div>
+
+        <WorkerKioskPin
+          key={workerId}
+          workerId={workerId}
+          hasPin={workerPin.has_pin}
+          pinUpdatedAt={workerPin.pin_updated_at}
+        />
 
         {/* SMS Card */}
         <div className="bg-card border border-border rounded-lg p-6 max-w-2xl mt-6">

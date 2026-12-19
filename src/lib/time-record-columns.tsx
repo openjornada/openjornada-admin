@@ -111,27 +111,41 @@ const TIME_RECORD_COLUMNS: ColumnSpec[] = [
     defaultVisible: true,
     cellClassName: "px-6 py-4 text-sm text-muted-foreground",
     label: (h) => h.t("detail"),
-    render: (record, h) =>
-      record.pause_type_name ? (
+    render: (record, h) => {
+      const hasDetails = record.pause_type_name || record.kiosk_device_name;
+      if (!hasDetails) return "-";
+      return (
         <div>
-          <div className="font-medium text-foreground">{record.pause_type_name}</div>
-          <div className="text-xs">
-            {record.pause_counts_as_work ? (
-              <span className="text-green-600 dark:text-green-400">{h.t("pauseCountsAsWork")}</span>
-            ) : (
-              <span className="text-orange-600 dark:text-orange-400">{h.t("pauseOutsideShift")}</span>
-            )}
-          </div>
+          {record.pause_type_name && (
+            <>
+              <div className="font-medium text-foreground">{record.pause_type_name}</div>
+              <div className="text-xs">
+                {record.pause_counts_as_work ? (
+                  <span className="text-green-600 dark:text-green-400">{h.t("pauseCountsAsWork")}</span>
+                ) : (
+                  <span className="text-orange-600 dark:text-orange-400">{h.t("pauseOutsideShift")}</span>
+                )}
+              </div>
+            </>
+          )}
+          {record.kiosk_device_name && (
+            <div className="mt-1 text-xs">{h.t("kioskDevice")}: {record.kiosk_device_name}</div>
+          )}
         </div>
-      ) : (
-        "-"
-      ),
-    exportValue: (record, h) =>
-      record.pause_type_name
-        ? `${record.pause_type_name} - ${
-            record.pause_counts_as_work ? h.t("pauseCountsAsWork") : h.t("pauseOutsideShift")
-          }`
-        : "-",
+      );
+    },
+    exportValue: (record, h) => {
+      const details = [];
+      if (record.pause_type_name) {
+        details.push(`${record.pause_type_name} - ${
+          record.pause_counts_as_work ? h.t("pauseCountsAsWork") : h.t("pauseOutsideShift")
+        }`);
+      }
+      if (record.kiosk_device_name) {
+        details.push(`${h.t("kioskDevice")}: ${record.kiosk_device_name}`);
+      }
+      return details.join("; ") || "-";
+    },
   },
   {
     key: "dateTime",

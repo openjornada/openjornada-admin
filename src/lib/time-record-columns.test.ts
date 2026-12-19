@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
 import es from "../../messages/es.json";
 import type { TimeRecord } from "./api-client";
 import {
@@ -115,6 +116,15 @@ describe("buildTimeRecordColumns", () => {
     expect(byKey.get("monthlyTotal")?.exportValue(withTotals)).toBe("40h 0m");
     // e.g. realtime-inserted rows have no totals yet
     expect(byKey.get("dailyTotal")?.exportValue(makeRecord())).toBe("-");
+  });
+
+  it("shows a kiosk device in the record detail when present", () => {
+    const detail = buildTimeRecordColumns(helpers).find((column) => column.key === "detail")!;
+    const record = makeRecord({ kiosk_device_name: "Main entrance" });
+
+    expect(detail.exportValue(record)).toBe("Quiosco: Main entrance");
+    expect(renderToStaticMarkup(detail.render(record))).toContain("Main entrance");
+    expect(detail.exportValue(makeRecord())).toBe("-");
   });
 });
 
