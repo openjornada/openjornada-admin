@@ -329,6 +329,7 @@ interface BackupSchedule {
 interface S3ConfigInput {
   endpoint_url: string;
   bucket_name: string;
+  prefix?: string;
   access_key_id: string;
   secret_access_key: string;
   region?: string;
@@ -351,7 +352,7 @@ interface BackupConfigInput {
   schedule?: BackupSchedule;
   retention_days: number;
   storage_type: "s3" | "sftp" | "local";
-  s3_config?: S3ConfigInput;
+  s3_config?: S3ConfigInput | { prefix: string };
   sftp_config?: SFTPConfigInput;
   local_config?: LocalConfig;
 }
@@ -364,6 +365,7 @@ interface BackupConfigResponse {
   s3_configured: boolean;
   s3_endpoint?: string;
   s3_bucket?: string;
+  s3_prefix?: string;
   sftp_configured: boolean;
   sftp_host?: string;
   sftp_path?: string;
@@ -406,6 +408,7 @@ interface TestConnectionRequest {
   storage_type: "s3" | "sftp" | "local";
   s3_endpoint_url?: string;
   s3_bucket_name?: string;
+  s3_prefix?: string;
   s3_access_key_id?: string;
   s3_secret_access_key?: string;
   s3_region?: string;

@@ -868,6 +868,8 @@
     "s3Config": "S3 Configuration",
     "s3Endpoint": "Endpoint URL",
     "s3Bucket": "Bucket",
+    "s3Prefix": "Destination prefix (optional)",
+    "s3PrefixHelp": "For example, backups/openjornada. Leave blank to use backups. Only new backups are affected.",
     "s3AccessKey": "Access Key ID",
     "s3SecretKey": "Secret Access Key",
     "s3Region": "Region",
