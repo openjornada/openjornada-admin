@@ -11,6 +11,8 @@ import { getApiErrorMessage } from "@/lib/error-messages";
 import { AiOutlineSetting, AiOutlineCloudServer, AiOutlineDatabase, AiOutlineUpload } from "react-icons/ai";
 import Link from "next/link";
 
+const DEFAULT_S3_PREFIX = "backups";
+
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
@@ -37,6 +39,7 @@ export default function SettingsPage() {
     // S3
     s3_endpoint_url: string;
     s3_bucket_name: string;
+    s3_prefix: string;
     s3_access_key_id: string;
     s3_secret_access_key: string;
     s3_region: string;
@@ -58,6 +61,7 @@ export default function SettingsPage() {
     storage_type: "local",
     s3_endpoint_url: "",
     s3_bucket_name: "",
+    s3_prefix: DEFAULT_S3_PREFIX,
     s3_access_key_id: "",
     s3_secret_access_key: "",
     s3_region: "us-west-004",
@@ -100,6 +104,7 @@ export default function SettingsPage() {
           storage_type: bc.storage_type,
           s3_endpoint_url: bc.s3_endpoint || "",
           s3_bucket_name: bc.s3_bucket || "",
+          s3_prefix: bc.s3_prefix ?? DEFAULT_S3_PREFIX,
           sftp_host: bc.sftp_host || "",
           sftp_remote_path: bc.sftp_path || "/backups/openjornada/",
           local_path: bc.local_path || "/app/backups"
@@ -187,10 +192,17 @@ export default function SettingsPage() {
         backupConfig.s3_config = {
           endpoint_url: backupForm.s3_endpoint_url,
           bucket_name: backupForm.s3_bucket_name,
+          prefix: backupForm.s3_prefix,
           access_key_id: backupForm.s3_access_key_id,
           secret_access_key: backupForm.s3_secret_access_key,
           region: backupForm.s3_region
         };
+      } else if (
+        backupForm.storage_type === "s3" &&
+        settings?.backup_config?.s3_configured &&
+        backupForm.s3_prefix !== (settings.backup_config.s3_prefix ?? DEFAULT_S3_PREFIX)
+      ) {
+        backupConfig.s3_config = { prefix: backupForm.s3_prefix };
       }
 
       if (backupForm.storage_type === "sftp" && backupForm.sftp_password) {
@@ -211,6 +223,10 @@ export default function SettingsPage() {
 
       const updatedSettings = await apiClient.updateSettings({ backup_config: backupConfig });
       setSettings(updatedSettings);
+      const prefix = updatedSettings.backup_config?.s3_prefix;
+      if (backupConfig.s3_config && prefix != null) {
+        setBackupForm(prev => ({ ...prev, s3_prefix: prefix }));
+      }
       toast.success(t("backupSaved"));
     } catch (error) {
       console.error("Error updating backup settings:", error);
@@ -227,6 +243,7 @@ export default function SettingsPage() {
         storage_type: backupForm.storage_type,
         s3_endpoint_url: backupForm.s3_endpoint_url,
         s3_bucket_name: backupForm.s3_bucket_name,
+        s3_prefix: backupForm.s3_prefix,
         s3_access_key_id: backupForm.s3_access_key_id,
         s3_secret_access_key: backupForm.s3_secret_access_key,
         s3_region: backupForm.s3_region,
@@ -500,6 +517,24 @@ export default function SettingsPage() {
                               placeholder="openjornada-backups"
                               className="w-full px-4 py-2 border border-input bg-background rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
                             />
+                          </div>
+                          <div className="md:col-span-2">
+                            <label htmlFor="s3_prefix" className="block text-sm font-medium text-foreground mb-2">
+                              {t("s3Prefix")}
+                            </label>
+                            <input
+                              id="s3_prefix"
+                              name="s3_prefix"
+                              type="text"
+                              value={backupForm.s3_prefix}
+                              onChange={handleBackupChange}
+                              placeholder={DEFAULT_S3_PREFIX}
+                              aria-describedby="s3_prefix_help"
+                              className="w-full px-4 py-2 border border-input bg-background rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                            />
+                            <p id="s3_prefix_help" className="text-xs text-muted-foreground mt-1">
+                              {t("s3PrefixHelp")}
+                            </p>
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-foreground mb-2">{t("s3AccessKey")}</label>

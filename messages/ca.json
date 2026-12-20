@@ -868,6 +868,8 @@
     "s3Config": "Configuració S3",
     "s3Endpoint": "Endpoint URL",
     "s3Bucket": "Bucket",
+    "s3Prefix": "Prefix de destinació (opcional)",
+    "s3PrefixHelp": "Per exemple, backups/openjornada. Si el deixes buit, es farà servir backups. Només afecta les còpies noves.",
     "s3AccessKey": "Access Key ID",
     "s3SecretKey": "Secret Access Key",
     "s3Region": "Regió",
